@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" version="3.4" group="system" method="upgrade">
+    <name>PLG_SYSTEM_LOGINLOCK</name>
+    <author>Login Lock Project</author>
+    <creationDate>2026-07-02</creationDate>
+    <copyright>Copyright (C) 2026. All rights reserved.</copyright>
+    <license>GNU General Public License version 2 or later</license>
+    <authorEmail></authorEmail>
+    <authorUrl></authorUrl>
+    <version>1.0.0</version>
+    <description>PLG_SYSTEM_LOGINLOCK_XML_DESCRIPTION</description>
+    <files>
+        <filename plugin="loginlock">loginlock.php</filename>
+        <filename>index.html</filename>
+        <folder>fields</folder>
+        <folder>sql</folder>
+    </files>
+    <languages>
+        <language tag="en-GB">language/en-GB/en-GB.plg_system_loginlock.ini</language>
+        <language tag="en-GB">language/en-GB/en-GB.plg_system_loginlock.sys.ini</language>
+        <language tag="ru-RU">language/ru-RU/ru-RU.plg_system_loginlock.ini</language>
+        <language tag="ru-RU">language/ru-RU/ru-RU.plg_system_loginlock.sys.ini</language>
+    </languages>
+    <install>
+        <sql>
+            <file driver="mysql" charset="utf8">sql/install/mysql/install.sql</file>
+        </sql>
+    </install>
+    <uninstall>
+        <sql>
+            <file driver="mysql" charset="utf8">sql/uninstall/mysql/uninstall.sql</file>
+        </sql>
+    </uninstall>
+    <config>
+        <fields name="params" addfieldpath="/plugins/system/loginlock/fields">
+            <fieldset name="basic">
+                <field name="status" type="loginlockstatus" label="PLG_SYSTEM_LOGINLOCK_FIELD_STATUS_LABEL" />
+                <field name="secret_hash" type="hidden" default="" />
+                <field name="secret_key_new" type="password" label="PLG_SYSTEM_LOGINLOCK_FIELD_SECRET_KEY_NEW_LABEL" description="PLG_SYSTEM_LOGINLOCK_FIELD_SECRET_KEY_NEW_DESC" filter="raw" autocomplete="off" />
+                <field name="unlock_hours" type="number" label="PLG_SYSTEM_LOGINLOCK_FIELD_UNLOCK_HOURS_LABEL" description="PLG_SYSTEM_LOGINLOCK_FIELD_UNLOCK_HOURS_DESC" default="24" min="1" max="720" filter="integer" />
+                <field name="parameter_name" type="text" label="PLG_SYSTEM_LOGINLOCK_FIELD_PARAMETER_NAME_LABEL" description="PLG_SYSTEM_LOGINLOCK_FIELD_PARAMETER_NAME_DESC" default="loginlock" filter="cmd" />
+            </fieldset>
+        </fields>
+    </config>
+</extension>
